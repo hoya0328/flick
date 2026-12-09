@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
-    "@supabase/supabase-js": "^2.112.2",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~57.0.34",
     "expo-constants": "~57.0.9",
     "expo-linking": "~57.0.5",
