@@ -1,4 +1,11 @@
-# HANDOFF
+# H## 2026-12-09 의존성 감사 0건 · Expo 57.0.34 · Supabase 526 관측
+
+- `expo` ~57.0.34 및 overrides(cross-spawn 7.1.2, node-forge 1.4.4, terser 5.51.4, minimatch 11.0.12, ws 7.5.14/8.23.1)로 `npm audit` **0건**(dev 포함, critical 1 해소). 새 Expo가 deepmerge·uuid를 설치하지 않아 `security-deepmerge.mjs`는 미설치 시 통과하도록 바꾸고 deepmerge/uuid 테스트와 `xcode@3.0.1` override를 제거했다. `@expo/cli` 내부 Zod 스키마 테스트 3개와 확장 테스트 핀(forge 1.4.4, minimatch 11.0.12)도 새 구조에 맞췄다. 옛 완화의 대체 검증은 만들지 않았다.
+- 타입/린트/350테스트/웹 빌드/비밀정보 검사 통과. 커밋 `c98ee10`을 GitHub main에 push하고 기존 `beta`에 배포(deployment `x05nui8qb9`, 번들 일치, `/`·`/exhibition` 200). `f24b3ce`에서 `.github/dependabot.yml`(npm 주1회·Expo 묶음, Actions 월1회) 추가. iOS/Android 번들·실기기는 확인하지 않았다.
+- **관측**: 같은 날 배포 후 Supabase `auth/v1/health`와 `rpc/exhibition_status`가 Cloudflare 526(Invalid SSL certificate)을 반환했고 원본 호스트명이 `hibernation-pool`이었다. `/exhibition`은 상태 확인 실패 배너를 표시한다. 일시 정지 가능성이 있으나 대시보드로 확인한 사실은 아니다. 이번 배포는 앱 소스·Supabase 설정을 바꾸지 않았으므로 원인으로 보지 않지만 배포 전 상태와는 비교하지 못했다. 복구·재개는 사용자 승인 하에 별도 진행한다.
+- 전시 운영 기한(11/27 00:00 KST)은 이미 지났고 `scripts/check-exhibition-window.mjs`는 의도대로 실패한다. 이 항목 외 기존 미커밋 문서·발표 자료는 보존했다.
+
+ANDOFF
 
 ## 2026-11-24 목요일까지 무료 운영 · 게스트 만료 복구
 
