@@ -31,7 +31,14 @@ export async function verifyDeepmerge({ check = false } = {}) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const localRequire = createRequire(path.join(root, 'package.json'));
   const expoRequire = createRequire(localRequire.resolve('@expo/config/package.json'));
-  const index = await realpath(expoRequire.resolve('deepmerge'));
+  let resolved;
+  try { resolved = expoRequire.resolve('deepmerge'); } catch (error) {
+    // Newer @expo/config drops deepmerge; nothing to patch. Any other failure still throws.
+    if (error?.code !== 'MODULE_NOT_FOUND') throw error;
+    console.log('Expo no longer installs deepmerge; mitigation not needed.');
+    return;
+  }
+  const index = await realpath(resolved);
   const modules = await realpath(path.join(root, 'node_modules'));
   const relative = path.relative(modules, index);
   if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Refusing to patch outside workspace dependencies.');

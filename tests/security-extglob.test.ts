@@ -84,12 +84,12 @@ describe('reviewed fail-closed picomatch repeated-extglob boundary', () => {
 });
 
 describe('official node-forge patched release through Expo signing consumer',()=>{
-  it('installs 1.4.3 and keeps RSA certificate signing and verification working',()=>{
+  it('installs 1.4.4 and keeps RSA certificate signing and verification working',()=>{
     const expoRequire=createRequire(require.resolve('expo/package.json'));
     const cliRequire=createRequire(expoRequire.resolve('@expo/cli/package.json'));
     const signingRequire=createRequire(cliRequire.resolve('@expo/code-signing-certificates'));
     const forge = signingRequire('node-forge');
-    expect(signingRequire('node-forge/package.json').version).toBe('1.4.3');
+    expect(signingRequire('node-forge/package.json').version).toBe('1.4.4');
     const keys=forge.pki.rsa.generateKeyPair({bits:2048,e:0x10001});
     const cert=forge.pki.createCertificate();
     cert.publicKey=keys.publicKey;cert.serialNumber='01';cert.validity.notBefore=new Date('2026-01-01');cert.validity.notAfter=new Date('2027-01-01');
